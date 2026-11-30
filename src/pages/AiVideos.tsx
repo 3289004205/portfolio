@@ -110,6 +110,32 @@ type Section =
   | { key: string; label: string; type: 'tools'; items: ToolItem[] }
   | { key: string; label: string; type: 'stats'; appTitle: string; noteItems?: ContentItem[] }
 
+const LONG_VIDEO_WORKFLOWS = [
+  {
+    title: '创意型',
+    steps: [
+      '根据产品信息生成脚本',
+      '根据脚本生成分镜示意图',
+      '根据分镜示意图微调脚本',
+      '根据脚本生成视频提示词',
+      '生成图像资产',
+      '多参考生成视频',
+    ],
+    images: [
+      { file: 'creative-storyboard.webp', alt: '创意型长视频的脚本与分镜示意图', width: 1192, height: 1093 },
+      { file: 'creative-prompts.webp', alt: '根据脚本编写的视频生成提示词', width: 1280, height: 596 },
+    ],
+  },
+  {
+    title: '可控型',
+    steps: ['搜集动作视频素材', '生成深度视频', '生成图像资产', '参考深度生成视频'],
+    images: [
+      { file: 'pre-production.webp', alt: '可控型长视频的动作参考、人物资产与场景准备', width: 1195, height: 695 },
+      { file: 'production-and-refinement.webp', alt: '可控型长视频的样片、粗剪与深度参考生成', width: 1200, height: 956 },
+    ],
+  },
+]
+
 const WORKFLOW_SECTIONS: Section[] = [
       {
         key: 'short',
@@ -201,21 +227,35 @@ export default function AiVideos() {
 
         <section aria-labelledby="workflow-long" className="mb-20 mt-10">
           <h3 id="workflow-long" tabIndex={-1} className="scroll-mt-28 text-xl font-medium">长视频</h3>
-          <div className="mt-6 grid items-start gap-5 md:grid-cols-2">
-            <OptimizedImage
-              src="/explorations/long-video-flow/pre-production.webp"
-              alt="前期制作流程：收集参考、规划镜头、整理脚本与创意样片"
-              width={1195}
-              height={695}
-              className="block h-auto w-full rounded-2xl border border-stroke"
-            />
-            <OptimizedImage
-              src="/explorations/long-video-flow/production-and-refinement.webp"
-              alt="中期与深化制作流程：生成样片、调整镜头衔接、粗剪与高清精修"
-              width={1200}
-              height={956}
-              className="block h-auto w-full rounded-2xl border border-stroke"
-            />
+          <div className="mt-6 space-y-12">
+            {LONG_VIDEO_WORKFLOWS.map((workflow) => (
+              <div key={workflow.title} className="space-y-5 border-t border-stroke pt-6">
+                <h4 className="text-lg font-medium text-text-primary">{workflow.title}</h4>
+                <ol className="flex flex-wrap gap-x-6 gap-y-3 text-sm leading-6 text-text-primary">
+                  {workflow.steps.map((step, index) => (
+                    <li key={step} className="flex items-baseline gap-2">
+                      <span className="text-xs tabular-nums text-muted" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+                <div className="grid items-start gap-5 md:grid-cols-2">
+                  {workflow.images.map(({ file, alt, width, height }) => (
+                    <OptimizedImage
+                      key={file}
+                      src={`/explorations/long-video-flow/${file}`}
+                      alt={alt}
+                      width={width}
+                      height={height}
+                      sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1259px) calc((100vw - 100px) / 2), 580px"
+                      className="block h-auto w-full rounded-2xl border border-stroke"
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </section>
             <div className="flex flex-col">
