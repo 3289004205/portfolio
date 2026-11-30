@@ -249,13 +249,16 @@ export default function AiVideos() {
                   href={workflow.exampleUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-4 rounded-xl border border-stroke bg-white/[0.03] px-4 py-3 transition-colors hover:border-white/25 hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a9bde0] sm:px-5"
+                  className="group flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-xl border border-[#a9bde0]/45 bg-[#202a40] px-4 py-4 transition-colors hover:border-[#a9bde0]/75 hover:bg-[#293752] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a9bde0] sm:px-5"
                 >
-                  <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span className="text-sm font-medium text-text-primary">{workflow.title}项目示例</span>
-                    <span className="text-xs text-muted">RunningHub</span>
+                  <span className="flex flex-col gap-0.5">
+                    <span className="text-base font-semibold text-white">{workflow.title}项目示例</span>
+                    <span className="text-xs text-[#bcccea]">RunningHub</span>
                   </span>
-                  <ArrowUpRight aria-hidden="true" size={17} className="shrink-0 text-[#a9bde0]" />
+                  <span className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg bg-[#bbcef0] px-3 text-sm font-semibold text-[#17243a] transition-colors group-hover:bg-[#d1dff7]">
+                    查看项目
+                    <ArrowUpRight aria-hidden="true" size={16} />
+                  </span>
                 </a>
                 <div
                   className="grid items-start gap-5 md:grid-cols-[var(--workflow-columns)]"
