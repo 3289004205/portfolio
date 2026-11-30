@@ -231,13 +231,14 @@ export default function AiVideos() {
             {LONG_VIDEO_WORKFLOWS.map((workflow) => (
               <div key={workflow.title} className="space-y-5 border-t border-stroke pt-6">
                 <h4 className="text-lg font-medium text-text-primary">{workflow.title}</h4>
-                <ol className="flex flex-wrap gap-x-6 gap-y-3 text-sm leading-6 text-text-primary">
+                <ol className="grid grid-cols-2 gap-x-4 gap-y-4 text-text-primary sm:grid-cols-3 sm:gap-x-6">
                   {workflow.steps.map((step, index) => (
-                    <li key={step} className="flex items-baseline gap-2">
-                      <span className="text-xs tabular-nums text-muted" aria-hidden="true">
+                    <li key={step} className="relative min-w-0 space-y-1 border-t border-white/20 pt-2.5">
+                      <span aria-hidden="true" className="absolute left-0 top-0 size-1.5 -translate-y-1/2 rounded-full bg-[#a9bde0]" />
+                      <span className="block text-[11px] tabular-nums tracking-wider text-[#a9bde0]" aria-hidden="true">
                         {String(index + 1).padStart(2, '0')}
                       </span>
-                      {step}
+                      <span className="block text-sm font-medium leading-5">{step}</span>
                     </li>
                   ))}
                 </ol>
