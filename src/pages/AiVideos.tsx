@@ -1,6 +1,7 @@
 import OptimizedImage from '../components/OptimizedImage'
 import { Fragment, useState, type CSSProperties } from 'react'
 import { motion } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
 import SpotlightCard from '../components/SpotlightCard/SpotlightCard'
 import VideoProjectArc, { type VideoProject } from '../components/VideoProjectArc'
 import BackToTop from '../components/BackToTop'
@@ -113,6 +114,7 @@ type Section =
 const LONG_VIDEO_WORKFLOWS = [
   {
     title: '创意型',
+    exampleUrl: 'https://rhtv.runninghub.cn/projects/camp/view/2127306099889987585',
     steps: [
       '根据产品信息生成脚本',
       '根据脚本生成分镜示意图',
@@ -128,6 +130,7 @@ const LONG_VIDEO_WORKFLOWS = [
   },
   {
     title: '可控型',
+    exampleUrl: 'https://rhtv.runninghub.cn/camp/view/2101510671433191425',
     steps: ['搜集动作视频素材', '生成深度视频', '生成图像资产', '参考深度生成视频'],
     images: [
       { file: 'pre-production.webp', alt: '可控型长视频的动作参考、人物资产与场景准备', width: 1195, height: 695 },
@@ -242,6 +245,18 @@ export default function AiVideos() {
                     </li>
                   ))}
                 </ol>
+                <a
+                  href={workflow.exampleUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-4 rounded-xl border border-stroke bg-white/[0.03] px-4 py-3 transition-colors hover:border-white/25 hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a9bde0] sm:px-5"
+                >
+                  <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span className="text-sm font-medium text-text-primary">{workflow.title}项目示例</span>
+                    <span className="text-xs text-muted">RunningHub</span>
+                  </span>
+                  <ArrowUpRight aria-hidden="true" size={17} className="shrink-0 text-[#a9bde0]" />
+                </a>
                 <div
                   className="grid items-start gap-5 md:grid-cols-[var(--workflow-columns)]"
                   style={{
