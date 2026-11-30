@@ -110,13 +110,6 @@ type Section =
   | { key: string; label: string; type: 'tools'; items: ToolItem[] }
   | { key: string; label: string; type: 'stats'; appTitle: string; noteItems?: ContentItem[] }
 
-const LONG_VIDEO_STEPS = [
-  { title: '提案与脚本', description: '以产品卖点、品牌调性和视频时长为输入，用 AI 起草脚本，再由人工审核。' },
-  { title: '参考与试剪', description: '人工选取画面参考，按脚本拼接素材，提前检查叙事结构和节奏。' },
-  { title: '拍摄与生成', description: '结合实拍和 AI 生图、生视频，补齐难以拍摄或缺失的镜头。' },
-  { title: '剪辑与交付', description: '剪辑整合实拍与生成素材，复核画面、节奏和产品表达。' },
-]
-
 const WORKFLOW_SECTIONS: Section[] = [
       {
         key: 'short',
@@ -208,17 +201,7 @@ export default function AiVideos() {
 
         <section aria-labelledby="workflow-long" className="mb-20 mt-10">
           <h3 id="workflow-long" tabIndex={-1} className="scroll-mt-28 text-xl font-medium">长视频</h3>
-          <p className="mt-2 text-sm leading-6 text-muted">AI 主图视频与品宣 TVC 视频共用以下制作流程。</p>
-          <ol className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-stroke bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
-            {LONG_VIDEO_STEPS.map((step, index) => (
-              <li key={step.title} className="bg-surface p-5 md:p-6">
-                <span className="text-xs tabular-nums text-muted">{String(index + 1).padStart(2, '0')}</span>
-                <h4 className="mt-3 text-base font-medium">{step.title}</h4>
-                <p className="mt-2 text-sm leading-6 text-muted">{step.description}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-6 grid gap-5">
+          <div className="mt-6 grid items-start gap-5 md:grid-cols-2">
             <OptimizedImage
               src="/explorations/long-video-flow/pre-production.webp"
               alt="前期制作流程：收集参考、规划镜头、整理脚本与创意样片"
