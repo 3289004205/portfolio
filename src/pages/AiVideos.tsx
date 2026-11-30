@@ -1,5 +1,5 @@
 import OptimizedImage from '../components/OptimizedImage'
-import { Fragment, useState } from 'react'
+import { Fragment, useState, type CSSProperties } from 'react'
 import { motion } from 'framer-motion'
 import SpotlightCard from '../components/SpotlightCard/SpotlightCard'
 import VideoProjectArc, { type VideoProject } from '../components/VideoProjectArc'
@@ -241,7 +241,14 @@ export default function AiVideos() {
                     </li>
                   ))}
                 </ol>
-                <div className="grid items-start gap-5 md:grid-cols-2">
+                <div
+                  className="grid items-start gap-5 md:grid-cols-[var(--workflow-columns)]"
+                  style={{
+                    '--workflow-columns': workflow.images
+                      .map(({ width, height }) => `minmax(0, ${width / height}fr)`)
+                      .join(' '),
+                  } as CSSProperties}
+                >
                   {workflow.images.map(({ file, alt, width, height }) => (
                     <OptimizedImage
                       key={file}
@@ -249,8 +256,7 @@ export default function AiVideos() {
                       alt={alt}
                       width={width}
                       height={height}
-                      sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1259px) calc((100vw - 100px) / 2), 580px"
-                      className="block h-auto w-full rounded-2xl border border-stroke"
+                      className="block h-auto w-full rounded-2xl ring-1 ring-stroke"
                     />
                   ))}
                 </div>
