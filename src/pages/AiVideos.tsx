@@ -33,7 +33,6 @@ const PROJECTS: VideoProject[] = [
     workflowTarget: 'workflow-long',
     images: { top: '', bottom: '', right: '' },
     intro: '展示用 AI 生成、实拍与三维素材制作的产品视频。',
-    method: { title: '围绕产品卖点组织镜头', steps: ['提炼卖点', '编排产品与使用场景', '结合实拍、三维与 AI 素材', '剪辑交付'] },
     clips: [
       { title: '主图视频 01', src: '/videos/product-clips/01.webp', video: '/videos/product-clips/01.mp4' },
       { title: '主图视频 02', src: '/videos/product-clips/02.webp', video: '/videos/product-clips/02.mp4' },
@@ -49,7 +48,6 @@ const PROJECTS: VideoProject[] = [
     workflowTarget: 'workflow-long',
     images: { top: '', bottom: '', right: '' },
     intro: '汇集体育训练局合作视频与淘宝首页开屏动画，展示机构合作与品牌传播场景中的视频创作。',
-    method: { title: '围绕品牌故事组织镜头', steps: ['确立主题与脚本', '规划关键镜头', '结合实拍与 AI 画面', '剪辑成片'] },
     roles: ['导演', '编剧', '生图', '生视频', '剪辑'],
     clips: [
       { src: '/videos/spiral-covers/sports.jpg', title: '体育训练局合作视频', bvid: 'BV1touw6LEQ3' },
@@ -63,7 +61,6 @@ const PROJECTS: VideoProject[] = [
     images: { top: '', bottom: '', right: '' },
     clips: websiteVideoClips,
     intro: '为品牌官网制作的 AI 视频片段，展示智能运动体验、直播课、MIA 动作库等内容。',
-    method: { title: '按官网功能模块制作片段', steps: ['明确模块展示重点', '选择代表性场景', '用 AI 生成短片段'] },
     roles: ['设计', '生图', '生视频'],
   },
   {
@@ -71,7 +68,6 @@ const PROJECTS: VideoProject[] = [
     category: 'Feed Ads',
     name: '信息流视频',
     workflowTarget: 'workflow-short',
-    method: { title: '用短镜头验证投放创意', steps: ['拆解脚本或选择实拍素材', '生成镜头与素材变体', '与实拍混剪', '按节奏调整'] },
     href: 'https://www.bilibili.com/video/BV1TZuw6yEQ2',
     images: {
       top: 'https://picsum.photos/seed/v-douyin-top/600/400',
@@ -170,12 +166,6 @@ export default function AiVideos() {
       transition={{ duration: 0.4 }}
       className="mx-auto min-h-screen max-w-[1260px] bg-transparent px-6 py-24 md:px-10"
     >
-      <header className="mt-8 max-w-2xl">
-        <h1 className="text-4xl font-medium tracking-tight md:text-5xl">AI 视频作品与制作方式</h1>
-        <p className="mt-4 text-sm leading-7 text-muted">
-          从产品主图、品牌品宣到官网片段和抖音信息流。选择一类作品，即可查看成片和对应的制作方式。
-        </p>
-      </header>
       <nav aria-label="AI 视频章节" className="mt-8 grid gap-4 sm:grid-cols-2">
         {[
           { id: 'video-works', title: '视频作品', label: '浏览四类视频项目' },

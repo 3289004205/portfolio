@@ -3,12 +3,7 @@ import { createPortal } from 'react-dom'
 import type { StackingProject } from './StackingCards/StackingCards'
 import './VideoProjectArc.css'
 
-export type VideoProject = StackingProject & {
-  clips?: { src: string; title: string; bvid?: string; video?: string }[]
-  pending?: boolean
-  workflowTarget?: string
-  method: { title: string; steps: string[] }
-}
+export type VideoProject = StackingProject & { clips?: { src: string; title: string; bvid?: string; video?: string }[]; pending?: boolean; workflowTarget?: string }
 type Clip = { src: string; alt: string; bvid?: string; video?: string }
 
 /** Independently implemented arc navigation; no React Bits Pro source or package is used. */
@@ -29,7 +24,7 @@ export default function VideoProjectArc({ projects, onViewWorkflow }: {
     })) ?? []
   }), [projects])
   const project = projects[activeGroup]
-  const workflowTarget = project.workflowTarget
+  const workflowTarget = project.workflowTarget ?? 'video-workflow'
   const clips = clipsByGroup[activeGroup] ?? []
   const preview = clips[activeClip]
   const clip = selected
@@ -64,6 +59,7 @@ export default function VideoProjectArc({ projects, onViewWorkflow }: {
 
   return <>
     <section data-no-zoom className="video-project-arc" aria-label="视频项目展示">
+      <header className="video-project-arc__header"><span>SELECTED MOTION</span><p>从品牌叙事，到产品表达。</p></header>
       <div className="video-project-arc__layout">
         <div className="video-project-arc__navigation">
           <div className="video-project-arc__list" role="tablist" aria-label="视频项目分类" aria-orientation="vertical">
@@ -112,22 +108,9 @@ export default function VideoProjectArc({ projects, onViewWorkflow }: {
           <div className="video-project-arc__detail">
             <p>{project.intro}</p>
             {project.roles?.length ? <span>{project.roles.join(' · ')}</span> : null}
-            <div className="mt-5 rounded-xl border border-stroke bg-surface/60 p-4 md:p-5">
-              <p>制作方式</p>
-              <h4 className="mt-1 text-base font-medium text-text-primary">{project.method.title}</h4>
-              <ol className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-4">
-                {project.method.steps.map((step, index) => (
-                  <li key={step} className="rounded-lg bg-white/[0.05] px-3 py-2 text-xs leading-5 text-text-primary">
-                    <span className="mr-2 text-muted" aria-hidden="true">{index + 1}.</span>{step}
-                  </li>
-                ))}
-              </ol>
-              {workflowTarget && (
-                <button type="button" className="project-action mt-4" onClick={() => onViewWorkflow(workflowTarget)}>
-                  查看制作流程 <span aria-hidden="true">↓</span>
-                </button>
-              )}
-            </div>
+            <button type="button" className="project-action mt-4" onClick={() => onViewWorkflow(workflowTarget)}>
+              查看制作流程 <span aria-hidden="true">↓</span>
+            </button>
           </div>
         </div>
       </div>
