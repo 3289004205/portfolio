@@ -38,6 +38,7 @@ export default function Home() {
     >
       {isLoading && <LoadingScreen onComplete={handleIntroComplete} />}
       <Hero />
+      <Explorations />
       <SelectedWorks />
       <section style={{ backgroundColor: '#0C0C0C' }}>
         <div className="mx-auto max-w-[1200px] px-6 pt-24 md:px-10 md:pt-32 lg:px-16 pb-2">
@@ -53,7 +54,6 @@ export default function Home() {
         </div>
       </section>
       <ImageMarqueeSection />
-      <Explorations />
       <MoreExplorationsSection />
       <ContactFooter />
     </motion.main>

@@ -5,9 +5,9 @@ import { prefetchPage } from '../lib/route-modules'
 
 const NAV_LINKS = [
   { label: '首页', target: 'home', href: '/' },
+  { label: 'AI视频', target: 'ai-videos', href: '/ai-videos' },
   { label: 'AI应用', target: 'ai-apps', href: '/ai-apps' },
   { label: 'AI图像', target: 'ai-images', href: '/ai-images' },
-  { label: 'AI视频', target: 'ai-videos', href: '/ai-videos' },
   { label: '其他探索', target: 'more', href: '/more' },
   { label: '我的简历', target: 'contact', href: '/contact' },
 ]
