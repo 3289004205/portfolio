@@ -117,7 +117,6 @@ export default function VideoProjectArc({ projects, onViewWorkflow }: {
                 {project.roles.map(role => <li key={role}>{role}</li>)}
               </ul>
             </div>
-            <p>{project.intro}</p>
             <button type="button" className="project-action mt-4" onClick={() => onViewWorkflow(workflowTarget)}>
               查看制作流程 <span aria-hidden="true">↓</span>
             </button>

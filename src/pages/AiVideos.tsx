@@ -33,7 +33,6 @@ const PROJECTS: VideoProject[] = [
     name: 'AI主图视频',
     workflowTarget: 'workflow-long',
     images: { top: '', bottom: '', right: '' },
-    intro: '展示用 AI 生成、实拍与三维素材制作的产品视频。',
     roles: ['AI 制作流程设计', '脚本智能体搭建', 'AI 图像与视频制作'],
     clips: [
       { title: '筋膜环主图视频', src: '/videos/product-clips/01.webp', video: '/videos/product-clips/01.mp4' },
@@ -49,7 +48,6 @@ const PROJECTS: VideoProject[] = [
     name: '品宣TVC视频',
     workflowTarget: 'workflow-long',
     images: { top: '', bottom: '', right: '' },
-    intro: '汇集体育训练局合作视频与淘宝首页开屏动画，展示机构合作与品牌传播场景中的视频创作。',
     roles: ['导演', '编剧', '生图', '生视频', '剪辑'],
     clips: [
       { src: '/videos/spiral-covers/sports.jpg', title: '体育训练局合作视频', bvid: 'BV1touw6LEQ3' },
@@ -62,7 +60,6 @@ const PROJECTS: VideoProject[] = [
     name: '官网AI视频片段',
     images: { top: '', bottom: '', right: '' },
     clips: websiteVideoClips,
-    intro: '为品牌官网制作的 AI 视频片段，展示智能运动体验、直播课、MIA 动作库等内容。',
     roles: ['设计', '生图', '生视频'],
   },
   {
@@ -76,8 +73,6 @@ const PROJECTS: VideoProject[] = [
       bottom: 'https://picsum.photos/seed/v-douyin-bot/600/400',
       right: 'https://picsum.photos/seed/v-douyin-right/600/800',
     },
-    intro:
-      '抖音信息流投放短视频矩阵，以脚本化方式批量产出，适配不同定向的高效短素材。',
     roles: ['脚本', '生图', '生视频'],
     previews: [
       { bvid: 'BV1TZuw6yEQ2', type: 'mp4', src: '/videos/previews/douyin-01.mp4' },
