@@ -121,9 +121,23 @@
 .video-project-arc__thumbnails button[aria-pressed=true] {opacity:1;border-color:#d3ddf0}
 .video-project-arc__thumbnails button:hover {opacity:1}
 .video-project-arc__thumbnails img {height:100%;width:100%;object-fit:cover}
-.video-project-arc__detail {margin-top:16px;padding-top:14px;border-top:1px solid #ffffff14}
+.video-project-arc__detail {margin-top:16px}
 .video-project-arc__detail p {color:#a6a6b1;font-size:13px;line-height:1.7}
-.video-project-arc__detail>span {display:block;margin-top:8px;color:#92939e;font-size:11px}
+.video-project-arc__roles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 16px;
+  padding: 12px 15px;
+  border: 1px solid #a9bde04d;
+  border-inline-start: 3px solid #a9bde0;
+  border-radius: 10px;
+  background: #202a40;
+}
+.video-project-arc__roles h4 {color:#f3f6ff;font-size:14px;font-weight:600}
+.video-project-arc__roles ul {display:flex;flex-wrap:wrap;gap:6px}
+.video-project-arc__roles li {border-radius:999px;background:#a9bde026;padding:4px 9px;color:#e2ebff;font-size:12px;line-height:1.4}
 .video-project-arc__empty {aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #ffffff1a;border-radius:16px;background:#151518}
 .video-project-arc__empty>span {font-size:9px;letter-spacing:.2em;color:#777986}
 .video-project-arc__empty h3 {margin:20px 0 12px;font-size:25px;font-weight:400;color:#d4d6de}

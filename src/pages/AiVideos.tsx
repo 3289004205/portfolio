@@ -34,6 +34,7 @@ const PROJECTS: VideoProject[] = [
     workflowTarget: 'workflow-long',
     images: { top: '', bottom: '', right: '' },
     intro: '展示用 AI 生成、实拍与三维素材制作的产品视频。',
+    roles: ['AI 制作流程设计', '脚本智能体搭建', 'AI 图像与视频制作'],
     clips: [
       { title: '筋膜环主图视频', src: '/videos/product-clips/01.webp', video: '/videos/product-clips/01.mp4' },
       { title: '踏步机主图视频', src: '/videos/product-clips/02-stepper.webp', video: '/videos/product-clips/02-stepper.mp4' },

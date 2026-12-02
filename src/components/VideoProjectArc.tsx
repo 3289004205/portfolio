@@ -3,7 +3,12 @@ import { createPortal } from 'react-dom'
 import type { StackingProject } from './StackingCards/StackingCards'
 import './VideoProjectArc.css'
 
-export type VideoProject = StackingProject & { clips?: { src: string; title: string; bvid?: string; video?: string }[]; pending?: boolean; workflowTarget?: string }
+export type VideoProject = StackingProject & {
+  clips?: { src: string; title: string; bvid?: string; video?: string }[]
+  pending?: boolean
+  roles: [string, ...string[]]
+  workflowTarget?: string
+}
 type Clip = { src: string; alt: string; bvid?: string; video?: string }
 
 /** Independently implemented arc navigation; no React Bits Pro source or package is used. */
@@ -106,8 +111,13 @@ export default function VideoProjectArc({ projects, onViewWorkflow }: {
             </div>
           )}
           <div className="video-project-arc__detail">
+            <div className="video-project-arc__roles">
+              <h4>项目担任角色</h4>
+              <ul role="list">
+                {project.roles.map(role => <li key={role}>{role}</li>)}
+              </ul>
+            </div>
             <p>{project.intro}</p>
-            {project.roles?.length ? <span>{project.roles.join(' · ')}</span> : null}
             <button type="button" className="project-action mt-4" onClick={() => onViewWorkflow(workflowTarget)}>
               查看制作流程 <span aria-hidden="true">↓</span>
             </button>
