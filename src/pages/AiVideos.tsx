@@ -26,6 +26,8 @@ function FeatureTile({ caption, src }: { caption: string; src?: string }) {
 }
 
 /** 项目产出概览：按视频用途分类，使用弧形目录与视频预览展示。 */
+const FULL_PRODUCTION_ROLES: VideoProject['roles'] = ['导演', '编剧', '生图', '生视频', '剪辑']
+
 const PROJECTS: VideoProject[] = [
   {
     number: '01',
@@ -33,7 +35,7 @@ const PROJECTS: VideoProject[] = [
     name: 'AI主图视频',
     workflowTarget: 'workflow-long',
     images: { top: '', bottom: '', right: '' },
-    roles: ['AI 制作流程设计', '脚本智能体搭建', 'AI 图像与视频制作'],
+    roles: FULL_PRODUCTION_ROLES,
     clips: [
       { title: '筋膜环主图视频', src: '/videos/product-clips/01.webp', video: '/videos/product-clips/01.mp4' },
       { title: '踏步机主图视频', src: '/videos/product-clips/02-stepper.webp', video: '/videos/product-clips/02-stepper.mp4' },
@@ -48,9 +50,14 @@ const PROJECTS: VideoProject[] = [
     name: '品宣TVC视频',
     workflowTarget: 'workflow-long',
     images: { top: '', bottom: '', right: '' },
-    roles: ['导演', '编剧', '生图', '生视频', '剪辑'],
+    roles: FULL_PRODUCTION_ROLES,
     clips: [
-      { src: '/videos/spiral-covers/sports.jpg', title: '体育训练局合作视频', bvid: 'BV1touw6LEQ3' },
+      {
+        src: '/videos/spiral-covers/sports.jpg',
+        title: '体育训练局合作视频',
+        bvid: 'BV1touw6LEQ3',
+        roles: ['生图', '生视频', '剪辑'],
+      },
       { src: '/videos/spiral-covers/taobao.webp', title: '淘宝首页开屏动画', video: '/videos/previews/taobao-opening-01.mp4' },
     ],
   },

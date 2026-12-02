@@ -3,13 +3,15 @@ import { createPortal } from 'react-dom'
 import type { StackingProject } from './StackingCards/StackingCards'
 import './VideoProjectArc.css'
 
+type ProjectRoles = [string, ...string[]]
+type Clip = { src: string; alt: string; bvid?: string; video?: string; roles?: ProjectRoles }
+
 export type VideoProject = StackingProject & {
-  clips?: { src: string; title: string; bvid?: string; video?: string }[]
+  clips?: (Omit<Clip, 'alt'> & { title: string })[]
   pending?: boolean
-  roles: [string, ...string[]]
+  roles: ProjectRoles
   workflowTarget?: string
 }
-type Clip = { src: string; alt: string; bvid?: string; video?: string }
 
 /** Independently implemented arc navigation; no React Bits Pro source or package is used. */
 export default function VideoProjectArc({ projects, onViewWorkflow }: {
@@ -32,6 +34,7 @@ export default function VideoProjectArc({ projects, onViewWorkflow }: {
   const workflowTarget = project.workflowTarget ?? 'video-workflow'
   const clips = clipsByGroup[activeGroup] ?? []
   const preview = clips[activeClip]
+  const roles = preview?.roles ?? project.roles
   const clip = selected
   const selectGroup = (index: number) => { setActiveGroup(index); setActiveClip(0) }
   const navigate = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -114,7 +117,7 @@ export default function VideoProjectArc({ projects, onViewWorkflow }: {
             <div className="video-project-arc__roles">
               <h4>项目担任角色</h4>
               <ul role="list">
-                {project.roles.map(role => <li key={role}>{role}</li>)}
+                {roles.map(role => <li key={role}>{role}</li>)}
               </ul>
             </div>
             <button type="button" className="project-action mt-4" onClick={() => onViewWorkflow(workflowTarget)}>
