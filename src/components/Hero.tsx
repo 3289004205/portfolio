@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { gsap } from 'gsap'
 import HlsVideo from './HlsVideo'
 
@@ -75,15 +75,15 @@ export default function Hero() {
         </p>
 
         <div className="blur-in inline-flex gap-4">
-          <button
-            onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
+          <Link
+            to="/ai-videos"
             className="group relative rounded-full p-[2px] text-sm transition-transform hover:scale-105"
           >
             <span className="absolute inset-[-2px] rounded-full accent-gradient opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             <span className="relative inline-flex items-center rounded-full bg-text-primary px-7 py-3.5 text-bg transition-colors group-hover:bg-bg group-hover:text-text-primary">
               作品总览
             </span>
-          </button>
+          </Link>
 
           <button
             onClick={() => navigate('/contact')}
