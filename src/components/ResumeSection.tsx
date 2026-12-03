@@ -251,30 +251,25 @@ export default function ResumeSection() {
           <h3 className="text-2xl font-medium text-text-primary">项目经历</h3>
           <div className="mt-6 flex flex-col gap-8 border-t border-stroke pt-8">
             {PROJECTS.map((p) => (
-              <div
-                key={p.title}
-                className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between"
-              >
-                <div className="max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h4 className="text-lg text-text-primary">{p.title}</h4>
-                    <span className="rounded-full border border-stroke bg-surface px-2.5 py-0.5 text-xs text-muted">
-                      {p.role}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-sm text-muted">
-                    {p.company}{p.period && ` · ${p.period}`}
-                  </p>
-                  <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-sm text-muted">
-                    {p.points.map((pt, i) => (
-                      <li key={i}>{pt}</li>
-                    ))}
-                  </ul>
-                  <p className="mt-3 rounded-lg border border-emerald-300/20 bg-emerald-400/10 px-3 py-2 text-sm leading-relaxed text-emerald-100 print:text-emerald-900">
-                    {p.result}
-                  </p>
+              <article key={p.title} className="w-full min-w-0 break-words">
+                <div className="flex flex-wrap items-center gap-3">
+                  <h4 className="min-w-0 text-lg text-text-primary">{p.title}</h4>
+                  <span className="rounded-full border border-stroke bg-surface px-2.5 py-0.5 text-xs text-muted">
+                    {p.role}
+                  </span>
                 </div>
-              </div>
+                <p className="mt-1 text-sm text-muted">
+                  {p.company}{p.period && ` · ${p.period}`}
+                </p>
+                <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-sm text-muted">
+                  {p.points.map((pt, i) => (
+                    <li key={i}>{pt}</li>
+                  ))}
+                </ul>
+                <p className="mt-3 rounded-lg border border-emerald-300/20 bg-emerald-400/10 px-3 py-2 text-sm leading-relaxed text-emerald-100 print:text-emerald-900">
+                  {p.result}
+                </p>
+              </article>
             ))}
           </div>
         </div>
